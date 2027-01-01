@@ -1,0 +1,140 @@
+<p>Namaste doston! Yahan tum khud code likh sakte ho aur <b>Run</b> dabakar turant dekh sakte ho ki code kaise chalta hai. Galti ho jaye toh ghabrana mat — code badlo aur phir se Run karo. Aise hi seekha jata hai!</p>
+
+<style>
+.lc-box{border:2px solid #0f2043;border-radius:12px;padding:14px;margin:22px 0;background:#fff}
+.lc-box h3{margin:0 0 6px;color:#0f2043}
+.lc-box textarea{width:100%;min-height:170px;box-sizing:border-box;font-family:Consolas,monospace;font-size:14px;background:#282a35;color:#f1f1f1;border-radius:8px;padding:12px;border:none}
+.lc-run{background:#04aa6d;color:#fff;border:none;border-radius:25px;padding:10px 28px;font-size:16px;font-weight:bold;cursor:pointer;margin:10px 0}
+.lc-run:hover{background:#ff6b5e}
+.lc-out{background:#f1f1f1;border-left:5px solid #04aa6d;border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;overflow-x:auto}
+.lc-frame{width:100%;height:220px;border:1px solid #ccc;border-radius:8px;background:#fff}
+.lc-out table{border-collapse:collapse;background:#fff}
+.lc-out th,.lc-out td{border:1px solid #999;padding:6px 12px;font-family:Verdana,sans-serif}
+.lc-out th{background:#04aa6d;color:#fff}
+</style>
+
+<div class="lc-box" id="web">
+<h3>1. HTML + CSS + JavaScript</h3>
+<p>HTML page ka dhancha banata hai, CSS use sundar banata hai, aur JavaScript button dabane par kaam karata hai. Neeche teeno ek saath likhe hain — naam aur rang badal kar Run karo!</p>
+<textarea id="lc-web-code">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+body { font-family: Verdana; text-align: center; }
+h1 { color: #04aa6d; }
+button { background:#04aa6d; color:white; border:none;
+  padding:10px 24px; border-radius:20px; font-size:16px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Namaste Duniya!&lt;/h1&gt;
+&lt;p&gt;Ye mera pehla webpage hai.&lt;/p&gt;
+&lt;button onclick="namaste()"&gt;Click Karo&lt;/button&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+&lt;script&gt;
+function namaste() {
+  document.getElementById("msg").innerHTML =
+    "Bahut badhiya! Tumhara code chal gaya.";
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<button class="lc-run" id="lc-web-run" type="button">▶ Run Karo</button>
+<iframe class="lc-frame" id="lc-web-out" title="Web code output"></iframe>
+</div>
+
+<div class="lc-box" id="python">
+<h3>2. Python</h3>
+<p>Python mein <b>print</b> screen par kuch dikhata hai. Naam aur umar badal kar Run karo. Pehli baar Python load hone mein kuch second lag sakte hain.</p>
+<textarea id="lc-py-code">naam = "Lakshita"
+umar = 25
+
+print("Namaste,", naam)
+print("Tumhari umar hai", umar)
+
+if umar &gt;= 18:
+    print("Tum vote de sakte ho!")
+else:
+    print("Abhi thoda intezaar karo.")
+
+for i in range(1, 6):
+    print("Ginti:", i)</textarea>
+<button class="lc-run" id="lc-py-run" type="button">▶ Run Karo</button>
+<div class="lc-out" id="lc-py-out">Output yahan dikhega.</div>
+</div>
+
+<div class="lc-box" id="sql">
+<h3>3. SQL</h3>
+<p>SQL database se sawaal poochta hai. Yahan ek chhoti si <b>users</b> table pehle se bani hai. Sheher ka naam badal kar, ya <b>SELECT * FROM users;</b> likh kar Run karo.</p>
+<textarea id="lc-sql-code">SELECT naam, sheher
+FROM users
+WHERE sheher = 'Delhi';</textarea>
+<button class="lc-run" id="lc-sql-run" type="button">▶ Run Karo</button>
+<div class="lc-out" id="lc-sql-out">Output yahan dikhega.</div>
+</div>
+
+<p><b>Seekhne ka sahi tareeka:</b> pehle post padho, phir yahan aakar wahi code khud likho, chhota sa badlav karo, aur Run karke dekho kya hua. Roz thodi practice, aur coding asaan lagne lagegi!</p>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script>
+(function(){
+var webBtn=document.getElementById('lc-web-run');
+webBtn.addEventListener('click',function(){
+  document.getElementById('lc-web-out').srcdoc=
+    document.getElementById('lc-web-code').value;
+});
+webBtn.click();
+
+var pyodide=null;
+document.getElementById('lc-py-run').addEventListener('click',async function(){
+  var out=document.getElementById('lc-py-out');
+  out.textContent='Python load ho raha hai, thoda ruko...';
+  try{
+    if(!pyodide){
+      pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
+    }
+    var lines=[];
+    pyodide.setStdout({batched:function(s){lines.push(s);}});
+    pyodide.setStderr({batched:function(s){lines.push(s);}});
+    await pyodide.runPythonAsync(document.getElementById('lc-py-code').value);
+    out.textContent=lines.length?lines.join('\n'):'Code chal gaya, lekin print kuch nahi hua.';
+  }catch(e){
+    out.textContent='Galti mili, code check karo:\n'+e.message;
+  }
+});
+
+var sqlDb=null;
+document.getElementById('lc-sql-run').addEventListener('click',async function(){
+  var out=document.getElementById('lc-sql-out');
+  out.textContent='Database load ho raha hai, thoda ruko...';
+  try{
+    if(!sqlDb){
+      var SQL=await initSqlJs({locateFile:function(f){
+        return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f;
+      }});
+      sqlDb=new SQL.Database();
+      sqlDb.run("CREATE TABLE users (id INTEGER, naam TEXT, sheher TEXT);"+
+        "INSERT INTO users VALUES (1,'Aarav','Delhi'),(2,'Meera','Mumbai'),"+
+        "(3,'Kabir','Delhi'),(4,'Ananya','Jaipur'),(5,'Rohan','Pune');"+
+        "CREATE TABLE posts (id INTEGER, title TEXT, category TEXT);"+
+        "INSERT INTO posts VALUES (1,'HTML Kya Hai','HTML'),"+
+        "(2,'CSS Se Sundarta','CSS'),(3,'Python Kyun Seekhein','Python');");
+    }
+    var res=sqlDb.exec(document.getElementById('lc-sql-code').value);
+    if(!res.length){out.textContent='Query chal gayi, lekin koi row nahi mili.';return;}
+    var html='';
+    res.forEach(function(r){
+      html+='<table><tr>'+r.columns.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+      r.values.forEach(function(row){
+        html+='<tr>'+row.map(function(v){return '<td>'+(v===null?'':v)+'</td>';}).join('')+'</tr>';
+      });
+      html+='</table>';
+    });
+    out.innerHTML=html;
+  }catch(e){
+    out.textContent='Galti mili, query check karo:\n'+e.message;
+  }
+});
+})();
+</script>

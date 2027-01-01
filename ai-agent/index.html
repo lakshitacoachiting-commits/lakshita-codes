@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakshita Codes — 24 AI Agents Team</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#6C4CF1,#FF7A59);color:#23233A;padding:14px}
+.card{max-width:980px;margin:auto;background:#FFFDF8;border-radius:24px;padding:20px;box-shadow:0 12px 40px #0004}
+h1{font-size:32px;margin:6px 0}h1 span{color:#FF7A59}.badge{background:#2FBF71;color:#fff;padding:5px 12px;border-radius:20px;font-weight:800;display:inline-block}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.stage{flex:1;min-width:150px;border:3px solid #ddd;border-radius:16px;padding:12px;background:#fff;transition:.3s}
+.stage.on{border-color:#6C4CF1;background:#F3EFFF;transform:scale(1.03)}.stage.done{border-color:#2FBF71;background:#E9FFF2}
+.stage b{font-size:17px}.stage small{display:block;color:#555;line-height:1.5;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}select,input{padding:12px;border:2px solid #6C4CF1;border-radius:12px;font-size:16px;flex:1;min-width:140px}
+button{padding:13px 18px;border:0;border-radius:12px;background:#6C4CF1;color:#fff;font-weight:800;font-size:16px;cursor:pointer}button.alt{background:#FF7A59}button.green{background:#2FBF71}
+.out{background:#23233A;color:#fff;border-radius:16px;padding:16px;white-space:pre-wrap;line-height:1.6;margin-top:14px;min-height:120px}
+label{display:block;margin:7px 0}.sub{color:#555}
+</style></head><body><div class="card">
+<span class="badge">24 AGENTS • ON AUTOPILOT ✓ • 100% FREE</span>
+<h1>Lakshita <span>Codes</span> AI Marketing Team 🤖</h1>
+<p class="sub">Reel jaisa system, apna original version: research → plan → creative → publish → community. Har step par Lakshita ki approval, koi paid ads nahi, koi spam nahi.</p>
+
+<div class="flow" id="flow">
+<div class="stage"><b>1 🔍 Research Team (5)</b><small>Trend Scanner • Topic Finder • Competitor Watch • Keyword Agent • Views Analyst<br>Roz subah 9 baje market scan</small></div>
+<div class="stage"><b>2 🗓️ Planner Team (5)</b><small>Growth Planner • Series Planner • Calendar Agent • Part-Teaser Agent • English/Global Agent</small></div>
+<div class="stage"><b>3 🎨 Creative Team (5)</b><small>Script Writer • Thumbnail Designer • Reel Editor • Caption Writer • Blog Writer</small></div>
+<div class="stage"><b>4 🚀 Publish Team (5)</b><small>YouTube Agent • Instagram Agent • Facebook Agent • Blog Agent • SEO Agent<br>Organic traffic, cross-link sab jagah</small></div>
+<div class="stage"><b>5 💬 Community Team (4)</b><small>Comment Helper • DM Draft Agent • Email Writer • Collab Finder<br>Reply sirf approval ke baad</small></div>
+</div>
+
+<div class="row">
+<select id="topic"><option>AI</option><option>JavaScript</option><option>HTML</option><option>CSS</option><option>Python</option><option>SQL</option><option>Monetisation</option></select>
+<input id="part" type="number" value="4" min="1">
+<select id="lang"><option>Hinglish</option><option>English (other countries)</option></select>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="green" onclick="run()">▶ Autopilot Chalao</button>
+<button onclick="week()">📅 7 Din Schedule</button>
+<button class="alt" onclick="copyOut()">📋 Copy Report</button>
+</div>
+<div id="out" class="out">“Autopilot Chalao” dabao — 24 agents ek-ek karke kaam karenge 👆</div>
+
+<h3>Approval Gates ✅ (Lakshita ki marzi sabse upar)</h3>
+<label><input type="checkbox"> Video dikhaya, approve hua</label>
+<label><input type="checkbox"> Thumbnail + hook + insaano jaisi awaaz, AI disclosure ready</label>
+<label><input type="checkbox"> Blog ↔ YouTube ↔ Instagram ↔ Facebook link ready (traffic har jagah)</label>
+<label><input type="checkbox"> Comment/DM reply approve hua (spam bilkul nahi)</label>
+<p class="sub">Rules: original content, koi personal detail nahi, koi income guarantee nahi, sab free, India + platform monetisation rules.</p>
+</div>
+<script>
+const hooks={AI:"AI se video banana seekho",JavaScript:"Computer faisla kaise leta hai? if-else",HTML:"Form banana seekho aasan mein",CSS:"Flexbox se layout perfect",Python:"Python mein loop ka kamaal",SQL:"Database se sawaal poochho",Monetisation:"Subscriber badhane ke sachhe tarike"};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+ const t=topic.value,p=part.value,en=lang.value.startsWith('English'),h=hooks[t];
+ const stages=document.querySelectorAll('.stage');
+ stages.forEach(s=>s.className='stage');out.textContent='';
+ const lines=[
+ `🔍 RESEARCH (5 agents): ${t} ke trending topics scan hue. Best topic: "${h}"`,
+ `🗓️ PLANNER (5 agents): ${t} Part ${p} plan ready — podcast + Short + Reel, ${en?'English (other countries)':'Hinglish'}, agle part ka teaser set.`,
+ `🎨 CREATIVE (5 agents):\n   Hook: "${h} — Part ${p} mein pura sach!"\n   Title: ${h} | ${t} Part ${p} | Lakshita Codes\n   Thumbnail: ${t.toUpperCase()} PART ${p} 🔥\n   Blog + caption + hashtags ready.`,
+ `🚀 PUBLISH (5 agents): YouTube + Instagram Reel + Facebook Reel + Blog embed — sab cross-link, traffic har jagah. ⏸ Approval gate: Lakshita approve kare tabhi publish.`,
+ `💬 COMMUNITY (4 agents): Comments ke jawab draft ready, collab list ready. ⏸ Bhejna sirf approval ke baad, spam nahi.`,
+ `\n✅ 24 agents ka kaam pura! Agla part ka cliffhanger: "Part ${+p+1} mein sabse bada secret!"`];
+ for(let i=0;i<5;i++){stages[i].classList.add('on');await sleep(650);out.textContent+=lines[i]+'\n\n';stages[i].classList.remove('on');stages[i].classList.add('done');}
+ out.textContent+=lines[5];
+}
+function week(){const d=['Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar','Ravivaar'],tp=['AI','JavaScript','HTML','CSS','Python','SQL','Monetisation'];
+let s='📅 7 DIN — 24 AGENTS AUTOPILOT\nRoz: subah 9 research • 2 podcast + 2 Shorts (1 English) • Reel Insta+Facebook • blog post\n\n';
+d.forEach((x,i)=>s+=`${x}: ${tp[i]} + ${tp[(i+1)%7]}\n`);out.textContent=s+'\nHar publish approval ke baad, one by one.';}
+function copyOut(){navigator.clipboard&&navigator.clipboard.writeText(out.textContent);alert('Copy ho gaya ✅')}
+</script></body></html>
