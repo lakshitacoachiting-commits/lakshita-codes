@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Class 10 ICSE Roadmap — Saare Topics | Lakshita Codes</title>
+<meta name="description" content="ICSE Class 10 Java Computer Applications ke saare topics step by step Hinglish mein: methods, constructors, arrays, strings, practice programs.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#FFFDF8;color:#23233A;line-height:1.65}
+header{background:linear-gradient(135deg,#E65100,#FF7A59);color:#fff;padding:40px 20px;text-align:center}header h1{margin:0;font-size:clamp(28px,6vw,46px)}
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:22px;max-width:1180px;margin:auto;padding:24px 18px 50px}
+aside{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);height:fit-content;position:sticky;top:16px}
+aside a{display:block;padding:11px 13px;margin:6px 0;border-radius:12px;text-decoration:none;color:#23233A;font-weight:700;background:#FFF0E6}
+aside a.on{background:#E65100;color:#fff}.note{font-size:14px;color:#555}
+.level{background:#fff;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(0,0,0,.08);border-left:10px solid var(--c)}
+.level h2{margin:0 0 6px}.proj{background:#FFF3E8;border-radius:12px;padding:12px;font-weight:700}
+pre{background:#23233A;color:#FFE9B8;padding:16px;border-radius:14px;overflow:auto}
+.btn{display:inline-block;background:#E65100;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;margin:6px 6px 6px 0}
+footer{background:#23233A;color:#fff;text-align:center;padding:24px}footer a{color:#FFD166}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}aside{position:static}aside a{display:inline-block;margin:4px}}</style></head><body>
+<header><h1>☕ Java Class 10 ICSE</h1><p>Computer Applications ke saare topics — step by step Hinglish mein 🌈</p></header>
+<div class="wrap"><aside><h3>Side Links 👇</h3><a href="../">🏠 Roadmap Home</a><a href="../html/">🧡 HTML</a><a href="../css/">💙 CSS</a><a href="../javascript/">💛 JavaScript</a><a href="../python/">💚 Python</a><a href="../sql/">💜 SQL</a><a href="../ai/">🤖 AI</a><a class="on" href="./">☕ Java ICSE 10</a><a href="../../../code-practice/">▶ Code Practice</a><a href="../../../ai-chat/">🤖 AI Chat</a><a href="../../../word/">📝 Word</a><a href="https://lakshitacodes.blogspot.com/">📰 Blog</a><a href="https://www.youtube.com/@LakshitaCodes">▶ YouTube</a><p class="note">Roz 30–45 minute: 10 min concept, 20 min code, 10 min dry run!</p></aside><main>
+<p style="font-size:19px"><strong>Sahi order:</strong> Class 9 neev → Class/Object → Methods → Constructors → Library Classes → Encapsulation → Arrays → Strings. Ek-ek step chadho, board program aasan lagega! 💪</p>
+<section class="level" style="--c:#FF7A00"><h2>1️⃣ Class 9 Revision — Java ki neev</h2><p>OOP, class/object, data types, operators, Scanner input, Math methods, if-else, switch, loops, nested patterns.</p><p class="proj">🛠 Practice: marks grade, menu calculator, prime/palindrome checker, number patterns</p></section><section class="level" style="--c:#E65100"><h2>2️⃣ Class as Basis of Computation</h2><p>Class = blueprint, object = asal cheez. Member variables (state) + methods (behaviour), composite data type, object factory.</p><p class="proj">🛠 Practice: Student, Rectangle, BankAccount class banao</p></section><section class="level" style="--c:#D84315"><h2>3️⃣ User-defined Methods</h2><p>Method banana/call karna, parameters, return, static vs non-static, pure/impure, method overloading.</p><p class="proj">🛠 Practice: area overload — square, rectangle, circle</p></section><section class="level" style="--c:#BF360C"><h2>4️⃣ Constructors</h2><p>Object bante hi taiyaar! Default + parameterized constructor, overloading, constructor vs method.</p><p class="proj">🛠 Practice: Student aur Book constructor</p></section><section class="level" style="--c:#AD1457"><h2>5️⃣ Library Classes</h2><p>Wrapper classes, autoboxing/unboxing, parseInt/parseDouble, Character methods — isDigit, isLetter, toUpperCase.</p><p class="proj">🛠 Practice: string mein digits/letters count karo</p></section><section class="level" style="--c:#6A1B9A"><h2>6️⃣ Encapsulation</h2><p>Private data, public methods, access specifiers, getter/setter, scope — data safe rakho.</p><p class="proj">🛠 Practice: private balance wala BankAccount</p></section><section class="level" style="--c:#1565C0"><h2>7️⃣ Arrays</h2><p>1D/2D arrays, linear/binary search, bubble/selection sort, row/column/diagonal sums, string arrays.</p><p class="proj">🛠 Practice: 10 marks ka result analysis + 3×3 matrix sums</p></section><section class="level" style="--c:#2E7D32"><h2>8️⃣ String Handling</h2><p>length, charAt, substring, equals, compareTo, trim, replace, palindrome, words count, initials.</p><p class="proj">🛠 Practice: palindrome checker + naam sort/search</p></section>
+<section class="level" style="--c:#FF7A00"><h2>💻 Pehla Example — Student Class</h2>
+<pre>class Student {
+    String name;
+    int marks;
+    void showResult() {
+        System.out.println(name + " ke marks: " + marks);
+    }
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.name = "Asha";
+        s.marks = 92;
+        s.showResult();
+    }
+}</pre>
+<p><strong>Output:</strong> Asha ke marks: 92<br>Class blueprint hai, <code>s</code> object hai, name/marks state hain, showResult() behaviour hai.</p></section>
+<section class="level" style="--c:#6C4CF1"><h2>📅 8-Week Plan</h2><p>Week 1: Class 9 revision · Week 2: Conditions + loops · Week 3: Class + methods · Week 4: Constructors + encapsulation · Week 5: Library classes · Week 6: 1D arrays · Week 7: 2D arrays + strings · Week 8: Mixed revision + output questions</p>
+<p class="proj">Har topic ke baad: 1 program bina dekhe likho, output pehle predict karo, 1 galti samjho!</p></section>
+<a class="btn" href="https://lakshitacodes.blogspot.com/">📰 Blog par padho</a><a class="btn" href="../../../code-practice/">▶ Code Practice</a><a class="btn" href="https://www.youtube.com/@LakshitaCodes">▶ YouTube</a>
+<p class="note">Note: Syllabus ka final version CISCE/school se confirm karein. Ye page seekhne ke liye hai; board marks ki guarantee nahi.</p>
+</main></div><footer><strong>Lakshita Codes</strong> — AI + Coding Hinglish mein · <a href="../../">Website</a></footer></body></html>
