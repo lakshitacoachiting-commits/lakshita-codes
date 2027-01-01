@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lakshitacoachiting-commits.github.io/lakshita-codes/sitemap.xml
