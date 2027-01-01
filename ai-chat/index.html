@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dost AI Chat — Free Hinglish Coding Helper | Lakshita Codes</title>
+<meta name="description" content="Bilkul free AI chat helper Hinglish mein — HTML, CSS, JavaScript, Python, SQL aur AI prompt seekho. Koi login nahi, koi paisa nahi.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--violet:#6C4CF1;--coral:#FF7A59;--ink:#23233A;--bg:#FFFDF8;--card:#fff}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh}
+header{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header .face{font-size:34px;background:#fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;flex:none}
+header h1{font-size:22px;line-height:1.15}
+header p{font-size:13px;opacity:.95}
+header a{color:#fff;font-weight:800;margin-left:auto;text-decoration:none;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.notice{background:#FFF3CD;color:#664D03;padding:8px 16px;font-size:13px;text-align:center}
+#chat{flex:1;overflow-y:auto;padding:16px;max-width:820px;width:100%;margin:auto}
+.msg{max-width:88%;padding:12px 16px;border-radius:20px;margin:10px 0;line-height:1.55;font-size:16px;white-space:pre-wrap;word-wrap:break-word}
+.bot{background:var(--card);border:2px solid #EFE9FF;border-bottom-left-radius:6px;box-shadow:0 4px 14px rgba(35,35,58,.07)}
+.me{background:linear-gradient(135deg,var(--violet),#8B6CFF);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.msg pre{background:#23233A;color:#B8F7C9;padding:12px;border-radius:12px;overflow-x:auto;margin:8px 0;font-size:14px;white-space:pre}
+.msg .copy{background:var(--coral);color:#fff;border:0;padding:6px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:820px;width:100%;margin:auto}
+.chip{flex:none;background:#fff;border:2px solid var(--violet);color:var(--violet);font-weight:800;padding:9px 15px;border-radius:999px;cursor:pointer;font-size:14px}
+form{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-width:820px;width:100%;margin:auto}
+#q{flex:1;padding:14px 18px;border:2px solid #D9D2FF;border-radius:999px;font-size:16px;outline:none;min-width:0}
+#q:focus{border-color:var(--violet)}
+button.send{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;border:0;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer}
+.typing{opacity:.6;font-style:italic}
+footer{text-align:center;font-size:12px;padding:0 16px 8px;color:#777}
+footer a{color:var(--violet);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<div class="face">🤖</div>
+<div><h1>Dost AI Chat</h1><p>Free Hinglish coding helper — Lakshita Codes</p></div>
+<a href="../">🏠 Home</a>
+</header>
+<div class="notice">✅ Bilkul free · Koi login nahi · Ye chhota helper tumhare browser mein chalta hai, isliye jawab turant milta hai. Bade AI jaisa nahi hai, par coding seekhne mein poori help karega!</div>
+<div id="chat" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="form">
+<input id="q" placeholder="Sawaal likho… jaise: HTML kya hai?" autocomplete="off" aria-label="Apna sawaal likho">
+<button class="send" type="submit">Bhejo ➤</button>
+</form>
+<footer><a href="../code-practice/">Code Practice</a> · <a href="https://lakshitacodes.blogspot.com/">Blog</a> · <a href="https://www.youtube.com/@LakshitaCodes">YouTube</a> · Apni personal detail yahan mat likho 🙏</footer>
+<script>
+const chat=document.getElementById('chat'),form=document.getElementById('form'),q=document.getElementById('q');
+const KB=[
+{k:['html kya','html seekh','webpage banao','pehla webpage'],t:'HTML webpage ka dhancha (structure) hai — jaise ghar ki deewarein. Heading, paragraph, photo, button sab HTML se banta hai. 🧡',c:'<h1>Namaste Duniya!</h1>\n<p>Ye mera pehla webpage hai.</p>\n<button>Click Karo</button>'},
+{k:['css kya','css seekh','rang kaise','colour','color kaise','style kaise'],t:'CSS webpage ko sundar banata hai — rang, size, jagah. HTML dhancha hai, CSS uski sajawat! 💙',c:'h1 {\n  color: #6C4CF1;\n  text-align: center;\n}\nbody { background: #FFFDF8; }'},
+{k:['javascript kya','js kya','button click','click par'],t:'JavaScript webpage ko zinda karta hai — button click par kuch hona, score badhna, game chalna. 💛',c:'let score = 0;\nfunction badhao() {\n  score = score + 1;\n  alert("Score: " + score);\n}'},
+{k:['variable','dabba'],t:'Variable ek dabba hai jisme value rakhi jaati hai. Naam do, value rakho, jab chaaho badlo! 📦',c:'let naam = "Dost";\nlet umar = 5;\nconsole.log(naam, umar);'},
+{k:['function kya','function seekh'],t:'Function ek machine hai — ek baar banao, baar-baar chalao. Input do, kaam hoga, jawab milega. ⚙️',c:'function jodo(a, b) {\n  return a + b;\n}\nconsole.log(jodo(2, 3)); // 5'},
+{k:['if else','if-else','faisla','decision'],t:'if-else computer ka faisla hai — shart sahi to ek kaam, galat to dusra kaam. 🤔',c:'let score = 12;\nif (score >= 10) {\n  console.log("Jeet gaye! 🏆");\n} else {\n  console.log("Aur try karo!");\n}'},
+{k:['loop','baar baar','repeat'],t:'Loop matlab ek kaam baar-baar, bina thake. 1 se 5 tak ginna ho to loop lagao! 🔁',c:'for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}'},
+{k:['python kya','python seekh','print'],t:'Python sabse aasan coding bhasha hai — AI, website, game sab banta hai. Shuruaat print() se karo. 💚',c:'print("Namaste Duniya!")\nnaam = "Dost"\nprint("Main hoon", naam)'},
+{k:['sql kya','database','data nikalo'],t:'SQL database se baat karne ki bhasha hai — data nikalo, chhanto, ginno. 💜',c:'SELECT naam, sheher\nFROM users\nWHERE umar > 18;'},
+{k:['prompt kya','prompt kaise','ai se sawaal'],t:'Prompt matlab AI ko diya gaya sawaal/hukum. Achha prompt = saaf baat + example + format. Formula: Kaun + Kya + Kaise + Kitna. 🤖',c:'"Tum ek teacher ho. Mujhe HTML\n5 line mein aasan Hinglish mein\nsamjhao, ek example ke saath."'},
+{k:['ai image','image banao','photo banao','thumbnail banao'],t:'AI image ke liye prompt mein batao: kya dikhe + style + rang + mood. Apni original image banao, kisi ki copy nahi. 🎨',c:'"Ek khush robot coding seekh raha hai,\nrang-biranga cartoon style,\nviolet aur coral rang, bada saaf text"'},
+{k:['ai video','video banao'],t:'AI video ka formula: Kaun + Action + Jagah + Camera + Mood + Second. Chhoti clip se shuru karo. 🎬',c:'"Ek chhota robot park mein naach raha hai,\ncamera dheere zoom kare,\nkhush mood, 5 second"'},
+{k:['website kaise','website banao','site banao'],t:'Website teen cheezon se banti hai: HTML (dhancha) + CSS (rang) + JavaScript (harkat). Pehle ek page banao, phir badhao. 🌐 Hamari free website GitHub Pages par hai — tum bhi aise hi bana sakte ho!'},
+{k:['monetise','monetize','paise kaise','kamai','earning'],t:'Kamai ka sahi raasta: original content + roz mehnat + sabr. Blog par AdSense, YouTube par watch time, Instagram par brand deal. Koi guarantee nahi hoti — jo guarantee de, usse bacho! 🌟 Blog par Monetisation series padho.'},
+{k:['subscriber','views kaise','views badhao','follower'],t:'Views ka formula: pehle 3 second mein bada hook, saaf thumbnail (3-5 bade words), part-wise series, roz posting. Fake views bilkul nahi — channel band ho sakta hai! 📈'},
+{k:['error','galti','code nahi chal','bug'],t:'Code nahi chal raha? Ghabrao mat! 1) Bracket { } ginno 2) Semicolon ; dekho 3) Naam ki spelling check karo 4) Ek-ek line band karke test karo. Error ka message padho — wahi jawab hai. 🐛'},
+{k:['quiz','test lo','sawaal poochho'],t:'Quiz time! 🎯 Batao: webpage ko rang kaun deta hai — HTML, CSS ya JavaScript? Jawab likh kar bhejo!'},
+{k:['css jawab','jawab css'],t:'Bilkul sahi! 🎉 CSS rang aur style deta hai. Tum to seekh gaye! Agla sawaal: button click par kaam kaun karta hai?'},
+{k:['javascript jawab','jawab javascript'],t:'Sahi jawab! 🏆 JavaScript webpage ko zinda karta hai. Bahut badhiya!'},
+{k:['namaste','hello','hi dost','hey'],t:'Namaste dost! 🙏 Main tumhara free coding helper hoon. HTML, CSS, JavaScript, Python, SQL ya AI — kya seekhna hai? Neeche wale button dabao ya sawaal likho!'},
+{k:['dhanyavaad','thanks','shukriya'],t:'Welcome dost! 😊 Seekhte raho, roz thoda-thoda. Agla Part blog aur YouTube par milega!'},
+{k:['tum kaun','tumhara naam','kaun ho'],t:'Main Dost AI Chat hoon — Lakshita Codes ka chhota free helper. Main tumhare browser mein chalta hoon, koi paisa nahi lagta, aur tumhari baat kahin bahar nahi jaati. 🤖'}
+];
+const FALLBACK='Ye sawaal mere chhote dimaag se bahar hai dost! 🙏 Main inmein help kar sakta hoon: HTML, CSS, JavaScript, Python, SQL, AI prompt/image/video, website, monetisation, views. Inmein se kuch poochho, ya blog padho: lakshitacodes.blogspot.com';
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function add(text,who,code){
+ const d=document.createElement('div');d.className='msg '+who;
+ d.innerHTML=esc(text)+(code?'<pre>'+esc(code)+'</pre><button class="copy" type="button">📋 Code Copy Karo</button>':'');
+ if(code)d.querySelector('.copy').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(code);e.target.textContent='✅ Copy Ho Gaya!'};
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+function answer(text){
+ const s=text.toLowerCase();
+ for(const item of KB){if(item.k.some(k=>s.includes(k)))return item}
+ if(s.trim()==='css')return KB.find(i=>i.k.includes('css jawab'));
+ if(s.trim()==='javascript'||s.trim()==='js')return KB.find(i=>i.k.includes('javascript jawab'));
+ return{t:FALLBACK};
+}
+function ask(text){
+ if(!text.trim())return;
+ add(text,'me');q.value='';
+ const t=add('Dost soch raha hai… 🤔','bot');t.classList.add('typing');
+ setTimeout(()=>{const a=answer(text);t.remove();add(a.t,'bot',a.c)},450);
+}
+form.onsubmit=e=>{e.preventDefault();ask(q.value)};
+const CHIPS=['HTML kya hai?','CSS se rang kaise dein?','JavaScript button click','Python print() seekho','SQL kya hai?','AI prompt kaise likhein?','AI image banao','Views kaise badhayein?','Quiz lo 🎯'];
+const chips=document.getElementById('chips');
+CHIPS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;b.onclick=()=>ask(c);chips.appendChild(b)});
+add('Namaste dost! 🙏 Main Dost AI Chat hoon — bilkul free, koi login nahi.\n\nCoding ya AI mein kya seekhna hai? Neeche button dabao ya apna sawaal likho. Code mile to copy karke Code Practice mein try bhi kar sakte ho! 🌈','bot');
+</script>
+</body>
+</html>
