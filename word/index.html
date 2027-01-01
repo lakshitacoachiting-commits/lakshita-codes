@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lakshita Word — Mobile par .docx Likho, Kholo, Save Karo</title>
+<meta name="description" content="Free online mobile Word editor — iOS aur Android par likho, bold-colour-table-image lagao, .docx file kholo aur download karo. Koi login nahi.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#EFE9FF;color:#23233A}
+header{background:linear-gradient(135deg,#6C4CF1,#FF7A59);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.1}
+header p{margin:6px 0 0;font-size:16px}
+.topbar{position:sticky;top:0;z-index:20;background:#23233A;color:#fff;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.topbar input[type=text]{flex:1 1 160px;max-width:320px;padding:11px 14px;border-radius:999px;border:0;font-size:16px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;background:#fff;color:#23233A;min-height:44px}
+button:active{transform:scale(.97)}
+.btn-main{background:#FF7A59;color:#fff}
+.btn-green{background:#2FBF71;color:#fff}
+.btn-violet{background:#6C4CF1;color:#fff}
+.toolbar{position:sticky;top:64px;z-index:19;background:#FFFDF8;border-bottom:3px solid #FFD166;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar button,.toolbar select{flex:0 0 auto;background:#EFE9FF;border-radius:12px;padding:10px 13px;min-width:44px}
+.toolbar select{font:inherit;font-weight:700;border:0;color:#23233A;min-height:44px}
+.toolbar label{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:#EFE9FF;border-radius:12px;padding:6px 10px;font-weight:700}
+.toolbar input[type=color]{width:38px;height:34px;border:0;background:none;padding:0}
+.sep{flex:0 0 auto;width:2px;background:#FFD166;border-radius:2px}
+main{padding:16px 10px 40px}
+.page{background:#fff;max-width:820px;margin:auto;min-height:70vh;border-radius:8px;box-shadow:0 10px 30px rgba(35,35,58,.18);padding:clamp(20px,6vw,56px);outline:none;font-size:18px;line-height:1.65;word-wrap:break-word}
+.page:focus{box-shadow:0 0 0 3px #6C4CF1,0 10px 30px rgba(35,35,58,.18)}
+.page img{max-width:100%;height:auto;border-radius:8px}
+.page table{border-collapse:collapse;width:100%;margin:14px 0}
+.page td,.page th{border:1.5px solid #6C4CF1;padding:9px;min-width:60px}
+.page th{background:#EFE9FF}
+.status{max-width:820px;margin:12px auto 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.help{max-width:820px;margin:18px auto 0;background:#FFFDF8;border-radius:18px;padding:18px 20px;line-height:1.65}
+.help h2{margin:0 0 8px;font-size:23px}
+footer{text-align:center;padding:22px 14px 34px;font-size:14px}
+footer a{color:#6C4CF1;font-weight:800}
+@media(max-width:640px){.toolbar{top:118px}.page{min-height:62vh}}
+@media print{
+  header,.topbar,.toolbar,.status,.help,footer{display:none!important}
+  body{background:#fff}main{padding:0}
+  .page{box-shadow:none;border-radius:0;max-width:none;min-height:auto;padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📝 Lakshita Word</h1>
+<p>Mobile par likho — .docx kholo, banao, download karo. Free, bina login!</p>
+</header>
+
+<div class="topbar">
+<input type="text" id="filename" value="Mera Document" aria-label="File ka naam">
+<button id="btnNew" type="button">🆕 Naya</button>
+<button id="btnOpen" type="button">📂 .docx Kholo</button>
+<button id="btnSave" class="btn-green" type="button">⬇️ .docx Save</button>
+<button id="btnShare" class="btn-violet" type="button">📤 Share</button>
+<button id="btnPrint" class="btn-main" type="button">🖨️ Print</button>
+<input type="file" id="fileInput" accept=".docx,.txt" hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+</div>
+
+<div class="toolbar" aria-label="Formatting toolbar">
+<button data-cmd="undo" title="Undo">↩️</button>
+<button data-cmd="redo" title="Redo">↪️</button>
+<span class="sep"></span>
+<select id="blockStyle" aria-label="Heading style">
+<option value="p">Normal</option>
+<option value="h1">Heading 1</option>
+<option value="h2">Heading 2</option>
+<option value="h3">Heading 3</option>
+</select>
+<select id="fontSize" aria-label="Font size">
+<option value="">Size</option>
+<option value="2">Chhota</option>
+<option value="3">Normal</option>
+<option value="4">Bada</option>
+<option value="5">Aur Bada</option>
+<option value="6">Bahut Bada</option>
+</select>
+<span class="sep"></span>
+<button data-cmd="bold" title="Bold"><b>B</b></button>
+<button data-cmd="italic" title="Italic"><i>I</i></button>
+<button data-cmd="underline" title="Underline"><u>U</u></button>
+<button data-cmd="strikeThrough" title="Strike"><s>S</s></button>
+<label>🎨 Rang <input type="color" id="textColor" value="#6C4CF1"></label>
+<label>🖍️ Highlight <input type="color" id="hiliteColor" value="#FFD166"></label>
+<span class="sep"></span>
+<button data-cmd="justifyLeft" title="Left">⬅️</button>
+<button data-cmd="justifyCenter" title="Center">↔️</button>
+<button data-cmd="justifyRight" title="Right">➡️</button>
+<button data-cmd="justifyFull" title="Justify">☰</button>
+<span class="sep"></span>
+<button data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+<button data-cmd="insertOrderedList" title="Number list">1. List</button>
+<span class="sep"></span>
+<button id="btnTable" type="button">▦ Table</button>
+<button id="btnImage" type="button">🖼️ Photo</button>
+<button id="btnLink" type="button">🔗 Link</button>
+<button data-cmd="removeFormat" title="Format hatao">🧹</button>
+</div>
+
+<main>
+<div class="page" id="editor" contenteditable="true" spellcheck="true" aria-label="Document editor"></div>
+<div class="status"><span id="wordCount">0 shabd</span><span id="saveState">Draft mobile mein auto-save hota hai ✅</span></div>
+
+<section class="help">
+<h2>Kaise use karein? 👇</h2>
+<p>1️⃣ Upar file ka naam likho, phir safed page par tap karke likhna shuru karo.<br>
+2️⃣ Bold, rang, heading, table aur photo ke button upar hain — toolbar ko side mein ghumao.<br>
+3️⃣ <strong>.docx Save</strong> dabao, file wahi extension mein download hogi jo computer ke Word mein khulti hai.<br>
+4️⃣ Purani .docx file kholne ke liye <strong>.docx Kholo</strong> dabao. Print ke liye <strong>Print</strong> dabao.</p>
+<p>🔒 Tumhari file kahin upload nahi hoti — sab kaam tumhare mobile/iPad par hi hota hai. Ye Lakshita Codes ka free editor hai, Microsoft Word se sambandhit nahi; sirf .docx format ke saath compatible hai.</p>
+</section>
+</main>
+
+<footer><a href="../">← Lakshita Codes Website</a> · <a href="../code-practice/">Code Practice</a> · <a href="https://lakshitacodes.blogspot.com/">Blog</a></footer>
+
+<script>
+'use strict';
+var editor=document.getElementById('editor');
+var filenameInput=document.getElementById('filename');
+var savedRange=null;
+
+function saveSelection(){
+  var sel=window.getSelection();
+  if(sel.rangeCount && editor.contains(sel.anchorNode)) savedRange=sel.getRangeAt(0).cloneRange();
+}
+document.addEventListener('selectionchange',saveSelection);
+function restoreSelection(){
+  editor.focus();
+  if(savedRange){var sel=window.getSelection();sel.removeAllRanges();sel.addRange(savedRange);}
+}
+function exec(cmd,value){restoreSelection();document.execCommand(cmd,false,value||null);saveSelection();onEdit();}
+document.querySelectorAll('[data-cmd]').forEach(function(b){
+  b.addEventListener('mousedown',function(e){e.preventDefault();});
+  b.addEventListener('click',function(){exec(b.dataset.cmd);});
+});
+document.getElementById('blockStyle').addEventListener('change',function(){exec('formatBlock',this.value);this.value='p';});
+document.getElementById('fontSize').addEventListener('change',function(){if(this.value)exec('fontSize',this.value);this.value='';});
+document.getElementById('textColor').addEventListener('input',function(){exec('foreColor',this.value);});
+document.getElementById('hiliteColor').addEventListener('input',function(){exec('hiliteColor',this.value);});
+
+document.getElementById('btnTable').addEventListener('click',function(){
+  var rows=parseInt(prompt('Table mein kitni rows? (1-20)','3'),10);
+  if(!rows)return; rows=Math.min(20,Math.max(1,rows));
+  var cols=parseInt(prompt('Kitne columns? (1-8)','3'),10);
+  if(!cols)return; cols=Math.min(8,Math.max(1,cols));
+  var html='<table><tbody>';
+  for(var r=0;r<rows;r++){html+='<tr>';for(var c=0;c<cols;c++)html+='<td><br></td>';html+='</tr>';}
+  html+='</tbody></table><p><br></p>';
+  exec('insertHTML',html);
+});
+var imageInput=document.getElementById('imageInput');
+document.getElementById('btnImage').addEventListener('click',function(){saveSelection();imageInput.click();});
+imageInput.addEventListener('change',function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){exec('insertHTML','<img src="'+reader.result+'" alt="photo"><p><br></p>');};
+  reader.readAsDataURL(f);
+});
+document.getElementById('btnLink').addEventListener('click',function(){
+  var url=prompt('Link ka address likho (https://...)','https://');
+  if(url&&/^https?:\/\//i.test(url))exec('createLink',url);
+});
+
+/* ---------- draft auto-save + word count ---------- */
+var saveTimer=null;
+function onEdit(){
+  var text=editor.innerText.trim();
+  document.getElementById('wordCount').textContent=(text?text.split(/\s+/).length:0)+' shabd';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{
+      localStorage.setItem('lakshita-word-draft',editor.innerHTML);
+      localStorage.setItem('lakshita-word-name',filenameInput.value);
+      document.getElementById('saveState').textContent='Draft auto-save ho gaya ✅';
+    }catch(e){
+      document.getElementById('saveState').textContent='Draft bada hai — .docx Save kar lo ⚠️';
+    }
+  },600);
+}
+editor.addEventListener('input',onEdit);
+filenameInput.addEventListener('input',onEdit);
+
+var sample='<h1 style="text-align:center"><span style="color:#6C4CF1">Mera Pehla Document</span></h1>'
++'<p>Namaste! Ye <b>Lakshita Word</b> hai — mobile par hi likho, rang lagao, table aur photo jodo.</p>'
++'<p>Upar <b>.docx Save</b> dabate hi file download ho jayegi, jo computer ke Word mein bhi khulegi. Purani .docx file <b>Kholo</b> button se kholo.</p>'
++'<ul><li>Bold, italic, underline</li><li>Rang aur highlight</li><li>Table aur photo</li></ul>'
++'<p>Ab ye mita kar apna likhna shuru karo! ✍️</p>';
+try{
+  var draft=localStorage.getItem('lakshita-word-draft');
+  editor.innerHTML=draft||sample;
+  var savedName=localStorage.getItem('lakshita-word-name');
+  if(savedName)filenameInput.value=savedName;
+}catch(e){editor.innerHTML=sample;}
+onEdit();
+
+document.getElementById('btnNew').addEventListener('click',function(){
+  if(!confirm('Naya document? Abhi wala draft mit jayega. Pehle .docx Save kar lena.'))return;
+  editor.innerHTML='<p><br></p>';filenameInput.value='Mera Document';onEdit();editor.focus();
+});
+document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+
+/* ================= .docx banana (ZIP + XML, bina library) ================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function colorHex(v){
+  if(!v)return null;
+  v=String(v).trim();
+  var m=v.match(/^#([0-9a-f]{6})$/i);if(m)return m[1].toUpperCase();
+  m=v.match(/^#([0-9a-f]{3})$/i);if(m)return (m[1][0]+m[1][0]+m[1][1]+m[1][1]+m[1][2]+m[1][2]).toUpperCase();
+  m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if(m)return [m[1],m[2],m[3]].map(function(n){return ('0'+parseInt(n,10).toString(16)).slice(-2);}).join('').toUpperCase();
+  return null;
+}
+var FONT_SIZES={'1':16,'2':20,'3':24,'4':28,'5':36,'6':48,'7':72}; /* half-points */
+function runXml(text,fmt){
+  var rPr='';
+  if(fmt.bold)rPr+='<w:b/>';
+  if(fmt.italic)rPr+='<w:i/>';
+  if(fmt.underline)rPr+='<w:u w:val="single"/>';
+  if(fmt.strike)rPr+='<w:strike/>';
+  if(fmt.color)rPr+='<w:color w:val="'+fmt.color+'"/>';
+  if(fmt.highlight)rPr+='<w:shd w:val="clear" w:fill="'+fmt.highlight+'"/>';
+  if(fmt.size)rPr+='<w:sz w:val="'+fmt.size+'"/><w:szCs w:val="'+fmt.size+'"/>';
+  if(fmt.font)rPr+='<w:rFonts w:ascii="'+esc(fmt.font)+'" w:hAnsi="'+esc(fmt.font)+'"/>';
+  return '<w:r>'+(rPr?'<w:rPr>'+rPr+'</w:rPr>':'')+'<w:t xml:space="preserve">'+esc(text)+'</w:t></w:r>';
+}
+function imageRunXml(img,ctx){
+  var src=img.getAttribute('src')||'';
+  var m=src.match(/^data:image\/(png|jpe?g|gif);base64,(.+)$/);
+  if(!m)return '';
+  var ext=m[1]==='jpg'?'jpeg':m[1];
+  var bin=atob(m[2]);var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  ctx.imgCount++;
+  var name='word/media/image'+ctx.imgCount+'.'+ext;
+  ctx.files.push({name:name,data:bytes});
+  var relId='rId'+(ctx.nextRel++);
+  ctx.rels.push({id:relId,type:'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image',target:'media/image'+ctx.imgCount+'.'+ext});
+  var w=img.naturalWidth||img.width||480,h=img.naturalHeight||img.height||360;
+  var maxW=6*914400,cx=Math.min(w*9525,maxW),cy=Math.round(cx*h/w);
+  return '<w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+    +'<wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+ctx.imgCount+'" name="Photo '+ctx.imgCount+'"/>'
+    +'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+    +'<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="image'+ctx.imgCount+'.'+ext+'"/><pic:cNvPicPr/></pic:nvPicPr>'
+    +'<pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="'+relId+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+    +'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+    +'</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+}
+function inlineXml(node,fmt,ctx){
+  if(node.nodeType===3)return node.nodeValue?runXml(node.nodeValue,fmt):'';
+  if(node.nodeType!==1)return '';
+  var tag=node.tagName.toLowerCase();
+  if(tag==='br')return '<w:r><w:br/></w:r>';
+  if(tag==='img')return imageRunXml(node,ctx);
+  var f=Object.assign({},fmt);
+  if(tag==='b'||tag==='strong')f.bold=true;
+  if(tag==='i'||tag==='em')f.italic=true;
+  if(tag==='u')f.underline=true;
+  if(tag==='s'||tag==='strike'||tag==='del')f.strike=true;
+  if(tag==='font'){
+    var c=colorHex(node.getAttribute('color'));if(c)f.color=c;
+    var sz=node.getAttribute('size');if(sz&&FONT_SIZES[sz])f.size=FONT_SIZES[sz];
+    var face=node.getAttribute('face');if(face)f.font=face.split(',')[0].trim();
+  }
+  var st=node.style;
+  if(st){
+    if(st.fontWeight==='bold'||parseInt(st.fontWeight,10)>=600)f.bold=true;
+    if(st.fontStyle==='italic')f.italic=true;
+    if((st.textDecorationLine||st.textDecoration||'').indexOf('underline')>-1)f.underline=true;
+    if((st.textDecorationLine||st.textDecoration||'').indexOf('line-through')>-1)f.strike=true;
+    var col=colorHex(st.color);if(col)f.color=col;
+    var bg=colorHex(st.backgroundColor);if(bg)f.highlight=bg;
+    if(st.fontSize){var px=parseFloat(st.fontSize);if(px)f.size=Math.round(px*1.5);}
+    if(st.fontFamily)f.font=st.fontFamily.split(',')[0].replace(/['"]/g,'').trim();
+  }
+  var inner='';
+  node.childNodes.forEach(function(ch){inner+=inlineXml(ch,f,ctx);});
+  if(tag==='a'){
+    var href=node.getAttribute('href')||'';
+    if(/^https?:\/\//i.test(href)||/^mailto:/i.test(href)){
+      var relId='rId'+(ctx.nextRel++);
+      ctx.rels.push({id:relId,type:'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',target:href,external:true});
+      if(!inner)inner=runXml(href,Object.assign({},f,{color:'0563C1',underline:true}));
+      return '<w:hyperlink xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="'+relId+'">'+inner+'</w:hyperlink>';
+    }
+  }
+  return inner;
+}
+function alignOf(el){
+  var a=(el.style&&el.style.textAlign)||el.getAttribute('align')||'';
+  return {left:'left',center:'center',right:'right',justify:'both'}[a]||null;
+}
+function paraXml(el,ctx,listType){
+  var tag=el.tagName?el.tagName.toLowerCase():'p';
+  var pPr='';
+  if(tag==='h1')pPr+='<w:pStyle w:val="Heading1"/>';
+  else if(tag==='h2')pPr+='<w:pStyle w:val="Heading2"/>';
+  else if(tag==='h3')pPr+='<w:pStyle w:val="Heading3"/>';
+  if(listType)pPr+='<w:numPr><w:ilvl w:val="0"/><w:numId w:val="'+(listType==='ol'?2:1)+'"/></w:numPr>';
+  var jc=alignOf(el);if(jc)pPr+='<w:jc w:val="'+jc+'"/>';
+  var inner='';
+  el.childNodes.forEach(function(ch){inner+=inlineXml(ch,{},ctx);});
+  return '<w:p>'+(pPr?'<w:pPr>'+pPr+'</w:pPr>':'')+inner+'</w:p>';
+}
+function tableXml(table,ctx){
+  var rows=table.querySelectorAll(':scope > tbody > tr, :scope > thead > tr, :scope > tr');
+  var cols=1;
+  rows.forEach(function(tr){cols=Math.max(cols,tr.querySelectorAll(':scope > td, :scope > th').length);});
+  var grid='<w:tblGrid>';
+  for(var i=0;i<cols;i++)grid+='<w:gridCol w:w="'+Math.floor(9638/cols)+'"/>';
+  grid+='</w:tblGrid>';
+  var xml='<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>'
+    +['top','left','bottom','right','insideH','insideV'].map(function(b){return '<w:'+b+' w:val="single" w:sz="8" w:color="6C4CF1"/>';}).join('')
+    +'</w:tblBorders></w:tblPr>'+grid;
+  rows.forEach(function(tr){
+    xml+='<w:tr>';
+    tr.querySelectorAll(':scope > td, :scope > th').forEach(function(td){
+      var shade=colorHex(td.style&&td.style.backgroundColor);
+      xml+='<w:tc><w:tcPr>'+(shade?'<w:shd w:val="clear" w:fill="'+shade+'"/>':'')+'</w:tcPr>';
+      var blocks=td.querySelectorAll(':scope > p, :scope > div, :scope > h1, :scope > h2, :scope > h3');
+      if(blocks.length)blocks.forEach(function(b){xml+=paraXml(b,ctx);});
+      else xml+=paraXml(td,ctx);
+      xml+='</w:tc>';
+    });
+    xml+='</w:tr>';
+  });
+  return xml+'</w:tbl><w:p/>';
+}
+function bodyXml(ctx){
+  var xml='';
+  function walk(node){
+    if(node.nodeType===3){if(node.nodeValue.trim())xml+='<w:p>'+runXml(node.nodeValue,{})+'</w:p>';return;}
+    if(node.nodeType!==1)return;
+    var tag=node.tagName.toLowerCase();
+    if(tag==='table'){xml+=tableXml(node,ctx);return;}
+    if(tag==='ul'||tag==='ol'){node.querySelectorAll(':scope > li').forEach(function(li){xml+=paraXml(li,ctx,tag);});return;}
+    if(['p','div','h1','h2','h3','h4','blockquote','li'].indexOf(tag)>-1){
+      if(node.querySelector(':scope > table, :scope > ul, :scope > ol'))node.childNodes.forEach(walk);
+      else xml+=paraXml(node,ctx,tag==='li'?'ul':null);
+      return;
+    }
+    xml+='<w:p>'+inlineXml(node,{},ctx)+'</w:p>';
+  }
+  editor.childNodes.forEach(walk);
+  return xml||'<w:p/>';
+}
+var crcTable=null;
+function crc32(bytes){
+  if(!crcTable){crcTable=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=crcTable[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  files.forEach(function(f){
+    var name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true);local.setUint32(14,crc,true);
+    local.setUint32(18,size,true);local.setUint32(22,size,true);
+    local.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(local.buffer),name,f.data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint32(16,crc,true);
+    cen.setUint32(20,size,true);cen.setUint32(24,size,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+size;
+  });
+  var centralSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),
+    {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeDocx(){
+  var ctx={files:[],rels:[],nextRel:10,imgCount:0};
+  var body=bodyXml(ctx);
+  var enc=new TextEncoder();
+  function x(s){return enc.encode(s);}
+  var relsXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+    +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>'
+    +ctx.rels.map(function(r){return '<Relationship Id="'+r.id+'" Type="'+r.type+'" Target="'+esc(r.target)+'"'+(r.external?' TargetMode="External"':'')+'/>';}).join('')
+    +'</Relationships>';
+  var docXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +body
+    +'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>'
+    +'</w:body></w:document>';
+  var stylesXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+    +'<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults>'
+    +'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
+    +'<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="360" w:after="160"/></w:pPr><w:rPr><w:b/><w:color w:val="6C4CF1"/><w:sz w:val="44"/></w:rPr></w:style>'
+    +'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="300" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="FF7A59"/><w:sz w:val="36"/></w:rPr></w:style>'
+    +'<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style>'
+    +'</w:styles>';
+  var numberingXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+    +'<w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+    +'<w:abstractNum w:abstractNumId="1"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+    +'<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>'
+    +'<w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num>'
+    +'</w:numbering>';
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +'<Default Extension="png" ContentType="image/png"/>'
+    +'<Default Extension="jpeg" ContentType="image/jpeg"/>'
+    +'<Default Extension="gif" ContentType="image/gif"/>'
+    +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    +'<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+    +'<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'
+    +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+    +'</Types>';
+  var rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+    +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+    +'</Relationships>';
+  var coreXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+    +'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+esc(filenameInput.value||'Document')+'</dc:title>'
+    +'<dc:creator>Lakshita Word</dc:creator></cp:coreProperties>';
+  var files=[
+    {name:'[Content_Types].xml',data:x(contentTypes)},
+    {name:'_rels/.rels',data:x(rootRels)},
+    {name:'word/document.xml',data:x(docXml)},
+    {name:'word/styles.xml',data:x(stylesXml)},
+    {name:'word/numbering.xml',data:x(numberingXml)},
+    {name:'word/_rels/document.xml.rels',data:x(relsXml)},
+    {name:'docProps/core.xml',data:x(coreXml)}
+  ].concat(ctx.files);
+  return zipStore(files);
+}
+function docxName(){
+  var n=(filenameInput.value||'Document').trim().replace(/[\\/:*?"<>|]/g,'')||'Document';
+  return /\.docx$/i.test(n)?n:n+'.docx';
+}
+document.getElementById('btnSave').addEventListener('click',function(){
+  var blob=makeDocx();
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=docxName();
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+document.getElementById('btnShare').addEventListener('click',function(){
+  var file=new File([makeDocx()],docxName(),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:docxName()}).catch(function(){});
+  }else{
+    document.getElementById('btnSave').click();
+  }
+});
+
+/* ================= .docx kholna ================= */
+function unzipEntries(buffer){
+  var view=new DataView(buffer),bytes=new Uint8Array(buffer);
+  var eocd=-1;
+  for(var i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){
+    if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0)throw new Error('Ye sahi .docx file nahi lagti.');
+  var count=view.getUint16(eocd+10,true),pos=view.getUint32(eocd+16,true),entries={};
+  var dec=new TextDecoder();
+  for(var n=0;n<count;n++){
+    if(view.getUint32(pos,true)!==0x02014b50)break;
+    var method=view.getUint16(pos+10,true);
+    var compSize=view.getUint32(pos+20,true);
+    var nameLen=view.getUint16(pos+28,true);
+    var extraLen=view.getUint16(pos+30,true);
+    var commentLen=view.getUint16(pos+32,true);
+    var localOff=view.getUint32(pos+42,true);
+    var name=dec.decode(bytes.subarray(pos+46,pos+46+nameLen));
+    var lNameLen=view.getUint16(localOff+26,true);
+    var lExtraLen=view.getUint16(localOff+28,true);
+    var dataStart=localOff+30+lNameLen+lExtraLen;
+    entries[name]={method:method,data:bytes.subarray(dataStart,dataStart+compSize)};
+    pos+=46+nameLen+extraLen+commentLen;
+  }
+  return entries;
+}
+async function entryBytes(entry){
+  if(!entry)return null;
+  if(entry.method===0)return entry.data;
+  if(entry.method===8&&window.DecompressionStream){
+    var stream=new Blob([entry.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  throw new Error('Is browser mein ye .docx nahi khul payi. Chrome/Safari ka naya version try karo.');
+}
+function base64(bytes){
+  var s='';for(var i=0;i<bytes.length;i+=32768)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+  return btoa(s);
+}
+function wAttr(el,local){
+  if(!el)return null;
+  for(var i=0;i<el.attributes.length;i++){
+    var a=el.attributes[i];
+    if(a.localName===local)return a.value;
+  }
+  return null;
+}
+function wChild(el,local){
+  if(!el)return null;
+  for(var i=0;i<el.children.length;i++)if(el.children[i].localName===local)return el.children[i];
+  return null;
+}
+function wChildren(el,local){
+  var out=[];if(!el)return out;
+  for(var i=0;i<el.children.length;i++)if(el.children[i].localName===local)out.push(el.children[i]);
+  return out;
+}
+async function openDocx(file){
+  var entries=unzipEntries(await file.arrayBuffer());
+  var docBytes=await entryBytes(entries['word/document.xml']);
+  if(!docBytes)throw new Error('Ye sahi .docx file nahi lagti.');
+  var dec=new TextDecoder();
+  var rels={};
+  var relBytes=await entryBytes(entries['word/_rels/document.xml.rels']);
+  if(relBytes){
+    var relDoc=new DOMParser().parseFromString(dec.decode(relBytes),'application/xml');
+    relDoc.querySelectorAll('Relationship').forEach(function(r){
+      rels[r.getAttribute('Id')]={target:r.getAttribute('Target'),type:r.getAttribute('Type')||''};
+    });
+  }
+  var imageUrls={};
+  for(var id in rels){
+    if(rels[id].type.indexOf('/image')>-1){
+      var path='word/'+rels[id].target.replace(/^\//,'').replace(/^word\//,'');
+      var imgBytes=await entryBytes(entries[path]);
+      if(imgBytes){
+        var ext=path.split('.').pop().toLowerCase();
+        var mime=ext==='png'?'image/png':ext==='gif'?'image/gif':'image/jpeg';
+        imageUrls[id]='data:'+mime+';base64,'+base64(imgBytes);
+      }
+    }
+  }
+  var doc=new DOMParser().parseFromString(dec.decode(docBytes),'application/xml');
+  var bodyEl=doc.getElementsByTagNameNS('*','body')[0];
+  if(!bodyEl)throw new Error('Document khaali ya kharab hai.');
+
+  function runHtml(r){
+    var rPr=wChild(r,'rPr'),styles=[],tagOpen='',tagClose='';
+    if(rPr){
+      if(wChild(rPr,'b')&&wAttr(wChild(rPr,'b'),'val')!=='false'){tagOpen+='<b>';tagClose='</b>'+tagClose;}
+      if(wChild(rPr,'i')&&wAttr(wChild(rPr,'i'),'val')!=='false'){tagOpen+='<i>';tagClose='</i>'+tagClose;}
+      if(wChild(rPr,'u')){tagOpen+='<u>';tagClose='</u>'+tagClose;}
+      if(wChild(rPr,'strike')){tagOpen+='<s>';tagClose='</s>'+tagClose;}
+      var col=wAttr(wChild(rPr,'color'),'val');
+      if(col&&/^[0-9a-f]{6}$/i.test(col))styles.push('color:#'+col);
+      var shd=wAttr(wChild(rPr,'shd'),'fill');
+      if(shd&&/^[0-9a-f]{6}$/i.test(shd))styles.push('background-color:#'+shd);
+      var sz=parseFloat(wAttr(wChild(rPr,'sz'),'val'));
+      if(sz)styles.push('font-size:'+Math.round(sz/2*1.333)+'px');
+    }
+    var inner='';
+    r.childNodes.forEach(function(ch){
+      if(ch.nodeType!==1)return;
+      if(ch.localName==='t')inner+=esc(ch.textContent);
+      else if(ch.localName==='tab')inner+='&nbsp;&nbsp;&nbsp;&nbsp;';
+      else if(ch.localName==='br'||ch.localName==='cr')inner+='<br>';
+      else if(ch.localName==='drawing'||ch.localName==='pict'){
+        var blips=ch.getElementsByTagNameNS('*','blip');
+        if(blips.length){
+          var embed=wAttr(blips[0],'embed');
+          if(embed&&imageUrls[embed])inner+='<img src="'+imageUrls[embed]+'" alt="photo">';
+        }
+      }
+    });
+    if(!inner)return '';
+    if(styles.length)inner='<span style="'+styles.join(';')+'">'+inner+'</span>';
+    return tagOpen+inner+tagClose;
+  }
+  function paraHtml(p){
+    var pPr=wChild(p,'pPr');
+    var styleId=wAttr(wChild(pPr,'pStyle'),'val')||'';
+    var tag=/heading\s*1/i.test(styleId)?'h1':/heading\s*2/i.test(styleId)?'h2':/heading\s*3/i.test(styleId)?'h3':'p';
+    var jc=wAttr(wChild(pPr,'jc'),'val');
+    var align={center:'center',right:'right',both:'justify',left:'left'}[jc];
+    var inner='';
+    p.childNodes.forEach(function(ch){
+      if(ch.nodeType!==1)return;
+      if(ch.localName==='r')inner+=runHtml(ch);
+      else if(ch.localName==='hyperlink'){
+        var rid=wAttr(ch,'id'),href=rid&&rels[rid]?rels[rid].target:'';
+        var linkInner='';
+        wChildren(ch,'r').forEach(function(r){linkInner+=runHtml(r);});
+        if(/^(https?:\/\/|mailto:)/i.test(href))inner+='<a href="'+esc(href)+'" target="_blank" rel="noopener">'+linkInner+'</a>';
+        else inner+=linkInner;
+      }
+    });
+    var isList=!!wChild(pPr,'numPr');
+    if(isList)return {list:true,html:'<li'+(align?' style="text-align:'+align+'"':'')+'>'+(inner||'<br>')+'</li>'};
+    return {list:false,html:'<'+tag+(align?' style="text-align:'+align+'"':'')+'>'+(inner||'<br>')+'</'+tag+'>'};
+  }
+  function tableHtml(tbl){
+    var html='<table><tbody>';
+    wChildren(tbl,'tr').forEach(function(tr){
+      html+='<tr>';
+      wChildren(tr,'tc').forEach(function(tc){
+        var tcPr=wChild(tc,'tcPr');
+        var shade=wAttr(wChild(tcPr,'shd'),'fill');
+        html+='<td'+(shade&&/^[0-9a-f]{6}$/i.test(shade)?' style="background-color:#'+shade+'"':'')+'>';
+        var cellParts=[];
+        tc.childNodes.forEach(function(ch){
+          if(ch.nodeType===1&&ch.localName==='p')cellParts.push(paraHtml(ch).html);
+          else if(ch.nodeType===1&&ch.localName==='tbl')cellParts.push(tableHtml(ch));
+        });
+        html+=(cellParts.join('')||'<br>')+'</td>';
+      });
+      html+='</tr>';
+    });
+    return html+'</tbody></table>';
+  }
+  var parts=[],inList=false;
+  bodyEl.childNodes.forEach(function(ch){
+    if(ch.nodeType!==1)return;
+    if(ch.localName==='p'){
+      var res=paraHtml(ch);
+      if(res.list&&!inList){parts.push('<ul>');inList=true;}
+      if(!res.list&&inList){parts.push('</ul>');inList=false;}
+      parts.push(res.html);
+    }else if(ch.localName==='tbl'){
+      if(inList){parts.push('</ul>');inList=false;}
+      parts.push(tableHtml(ch));
+    }
+  });
+  if(inList)parts.push('</ul>');
+  editor.innerHTML=parts.join('')||'<p><br></p>';
+  filenameInput.value=file.name.replace(/\.docx$/i,'');
+  onEdit();
+}
+var fileInput=document.getElementById('fileInput');
+document.getElementById('btnOpen').addEventListener('click',function(){fileInput.click();});
+fileInput.addEventListener('change',async function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  try{
+    if(/\.txt$/i.test(f.name)){
+      var text=await f.text();
+      editor.innerHTML=text.split(/\n{2,}/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';}).join('');
+      filenameInput.value=f.name.replace(/\.txt$/i,'');onEdit();
+    }else{
+      await openDocx(f);
+    }
+    document.getElementById('saveState').textContent='File khul gayi ✅';
+  }catch(e){
+    alert(e.message||'File nahi khul payi.');
+  }
+});
+</script>
+</body>
+</html>
