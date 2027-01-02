@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bachon Ka Platform — Khabar, Padhai, Motivation | Lakshita Codes</title>
+<meta name="description" content="Bachon ka apna platform — aaj ki khabar, padhai ke chhote steps, motivation videos, Star Bachcha report aur parents ke liye progress card. Sab free, bina login, Hinglish mein.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#FFFDF8;color:#23233A;line-height:1.6;font-size:18px}
+header{background:linear-gradient(135deg,#6C4CF1,#FF7A59);color:#fff;padding:48px 20px 56px;text-align:center}
+header .logo{font-size:64px}
+header h1{font-size:clamp(34px,7vw,58px);line-height:1.1}
+header p{font-size:clamp(17px,3vw,22px);margin:14px auto 24px;max-width:740px}
+.bigbtn{display:inline-block;background:#fff;color:#6C4CF1;font-weight:900;font-size:20px;padding:16px 30px;border-radius:999px;text-decoration:none;margin:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bigbtn.alt{background:#23233A;color:#fff}
+nav{background:#23233A;padding:12px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:#fff;text-decoration:none;font-weight:700;margin:0 10px;display:inline-block;padding:6px 4px}
+main{max-width:1080px;margin:auto;padding:32px 18px 56px}
+h2{font-size:32px;margin:38px 0 8px;border-left:8px solid #FF7A59;padding-left:14px}
+.sub{font-size:18px;color:#4a4a66;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(35,35,58,.10);border-top:12px solid #6C4CF1}
+.card h3{font-size:24px;margin-bottom:6px}
+.card .tag{font-weight:900;color:#FF7A59}
+.card a{display:block;background:#EFE9FF;color:#23233A;font-weight:800;text-decoration:none;padding:14px 16px;border-radius:14px;margin-top:12px;text-align:center;font-size:19px}
+.card a:active{transform:scale(.98)}
+.news{background:linear-gradient(135deg,#FFF3E8,#FFE9F3);border:3px dashed #FF7A59;border-radius:22px;padding:24px}
+.news li{margin:8px 0 8px 22px;font-size:19px}
+.star{background:linear-gradient(135deg,#FFF8D6,#FFE9F3);border-radius:22px;padding:24px;border-top:12px solid #F5B301}
+.parents{background:#EAF7EF;border-radius:22px;padding:24px;border-top:12px solid #2FBF71}
+.progress{background:#fff;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(35,35,58,.10)}
+.progress label{display:block;font-size:19px;font-weight:700;margin:10px 0}
+.progress input[type=checkbox]{width:26px;height:26px;vertical-align:middle;margin-right:10px}
+.progress input[type=text]{width:100%;font-size:19px;padding:14px;border:3px solid #6C4CF1;border-radius:14px;margin:8px 0}
+.btn{display:inline-block;background:#6C4CF1;color:#fff;font-weight:900;font-size:20px;padding:16px 28px;border:none;border-radius:999px;cursor:pointer;margin:8px 6px 0 0}
+.btn.coral{background:#FF7A59}
+#summaryCard{display:none;background:linear-gradient(135deg,#6C4CF1,#FF7A59);color:#fff;border-radius:22px;padding:28px;margin-top:20px;text-align:center}
+#summaryCard h3{font-size:30px}
+#summaryCard p{font-size:20px;margin:6px 0}
+.safe{background:#FFF3E8;border-left:8px solid #F5B301;border-radius:14px;padding:18px 20px;margin-top:18px}
+footer{background:#23233A;color:#fff;text-align:center;padding:28px 18px}
+footer a{color:#FFD166;font-weight:800}
+@media print{nav,header .bigbtn,.btn{display:none}#summaryCard{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌈</div>
+<h1>Bachon Ka Platform</h1>
+<p>Khabar, padhai, motivation — sab ek jagah! Mobile dekho to seekho bhi. Sab free, koi login nahi.</p>
+<a class="bigbtn" href="#khabar">📰 Aaj Ki Khabar</a>
+<a class="bigbtn alt" href="#padhai">📚 Padhai Shuru Karo</a>
+</header>
+<nav>
+<a href="../">🏠 Home</a>
+<a href="#khabar">📰 Khabar</a>
+<a href="#padhai">📚 Padhai</a>
+<a href="#motivation">💪 Motivation</a>
+<a href="#star">⭐ Star Bachcha</a>
+<a href="#parents">👨‍👩‍👧 Parents</a>
+<a href="../sawaal/">🙋 Sawaal</a>
+</nav>
+<main>
+
+<h2 id="khabar">📰 Aaj Ki Khabar</h2>
+<p class="sub">Roz ki nayi baat — ek nazar mein sab important cheezein.</p>
+<div class="news">
+<ul>
+<li>🎬 <b>Naye videos:</b> Python Part 1 aur SQL Part 1 live hain — <a href="https://www.youtube.com/@LakshitaCodes">YouTube par dekho</a></li>
+<li>🙋 <b>Hafte Ka Sawaal:</b> Computer ko 3 shabdon mein kaam samjhana ho to kaun se 3 shabd? Comment mein batao!</li>
+<li>🏆 <b>Hafte Ka Challenge:</b> Code Practice mein Star Pattern banao.</li>
+<li>📖 <b>Blog par naya:</b> <a href="https://lakshitacodes.blogspot.com/">Bachon ke liye coding kaise shuru karein</a></li>
+<li>⭐ <b>Important:</b> Roz 20 minute padhai = hafte mein bada farak!</li>
+</ul>
+</div>
+
+<h2 id="padhai">📚 Padho Aur Seekho</h2>
+<p class="sub">Chhote steps, bade buttons. Video dekho → Blog padho → Khud likho → Tick lagao. ⭐ wala matlab: ye important hai!</p>
+<div class="cards">
+<div class="card" style="border-top-color:#2FBF71">
+<h3>🌱 Shuruaat</h3><p class="tag">Lagbhag 6–10 saal</p>
+<p>Rang, ABC, ginti cartoon se. Phir pehla webpage aur Python ki pehli line. ⭐</p>
+<a href="../bachon-ke-liye/">▶ Steps Dekho</a>
+<a href="https://www.youtube.com/@ChintuMimiKidsTV">🧸 Cartoon Dekho</a>
+</div>
+<div class="card" style="border-top-color:#3B82F6">
+<h3>🚀 Medium</h3><p class="tag">Lagbhag 10–13 saal</p>
+<p>CSS rang, JavaScript button, SQL se data, AI prompt. Computer ki asli cheezein! ⭐</p>
+<a href="../roadmap/">🗺️ Roadmap Dekho</a>
+<a href="../code-practice/">✏️ Code Practice</a>
+</div>
+<div class="card" style="border-top-color:#F5B301">
+<h3>🏆 Aage Badho</h3><p class="tag">13+ / Class 9–10</p>
+<p>Java Class 10 ICSE ke 8 topics, projects, AI se website. Bhavishya ki taiyaari! ⭐</p>
+<a href="../roadmap/java-icse-class10/">☕ Java ICSE 10</a>
+<a href="../ai-chat/">🤖 Dost AI Chat</a>
+</div>
+</div>
+
+<h2 id="motivation">💪 Motivation Videos</h2>
+<p class="sub">Jab mann kare rukne ko, ye dekho. Sachi baatein, koi jhootha vaada nahi.</p>
+<div class="cards">
+<div class="card" style="border-top-color:#FF7A59"><h3>Part 1 — Galti Matlab Seekhna!</h3><p>Galti ho gayi? Badhai ho, tum seekh rahe ho!</p><a href="https://www.youtube.com/@LakshitaCodes">🎬 Jald Aa Raha Hai</a></div>
+<div class="card" style="border-top-color:#EC4899"><h3>Part 2 — Roz 20 Minute Ka Jaadu</h3><p>Bada sapna, chhota roz ka kaam!</p><a href="https://www.youtube.com/@LakshitaCodes">🎬 Jald Aa Raha Hai</a></div>
+<div class="card" style="border-top-color:#6C4CF1"><h3>Part 3 — Maa-Papa Ka Saath</h3><p>Tum akele nahi ho — maa-pita sabse badi taakat hain.</p><a href="https://www.youtube.com/@LakshitaCodes">🎬 Jald Aa Raha Hai</a></div>
+</div>
+
+<h2 id="star">⭐ Star Bachcha Report</h2>
+<p class="sub">Har hafte grow karne wale bachche ki report — lekin pehle parents ki permission, phir hi naam!</p>
+<div class="star">
+<p style="font-size:20px">🌟 <b>Is hafte ki report jald aayegi.</b> Apna kaam poora karo, challenge jeeto — agla Star Bachcha tum ho sakte ho!</p>
+<p style="margin-top:10px">Suraksha ka niyam: bina parents ki permission ke kisi bachche ka naam, photo ya video kabhi nahi dikhaya jayega. Sirf pehla naam ya nickname. School ka naam aur pata kabhi nahi.</p>
+</div>
+
+<h2 id="progress">✅ Meri Progress — Parents Ko Dikhao</h2>
+<p class="sub">Tick lagao, phir Weekly Summary Card banao aur Maa-Papa ko dikhao. Ye sirf tumhare mobile mein save hota hai — kahin bheja nahi jata, koi login nahi.</p>
+<div class="progress">
+<label><input type="checkbox" class="tick" value="Video dekha"> 🎬 Is hafte video dekha</label>
+<label><input type="checkbox" class="tick" value="Blog padha"> 📖 Blog padha</label>
+<label><input type="checkbox" class="tick" value="Code Practice mein khud likha"> ✏️ Code Practice mein khud likha</label>
+<label><input type="checkbox" class="tick" value="Hafte Ka Challenge poora kiya"> 🏆 Hafte Ka Challenge poora kiya</label>
+<label><input type="checkbox" class="tick" value="Sawaal poochha"> 🙋 Sawaal poochha</label>
+<input type="text" id="childName" placeholder="Apna pehla naam ya nickname likho (sirf card ke liye)">
+<input type="text" id="nextGoal" placeholder="Agla lakshya kya hai? Jaise: Python Part 2">
+<button class="btn" onclick="makeCard()">🌟 Mera Summary Card Banao</button>
+<button class="btn coral" onclick="window.print()">🖨️ Card Print Karo</button>
+<div id="summaryCard">
+<h3>🌟 Weekly Summary Card 🌟</h3>
+<p id="cardName"></p>
+<p id="cardDone"></p>
+<p id="cardGoal"></p>
+<p><b>Lakshita Codes — Bachon Ka Platform</b></p>
+</div>
+</div>
+
+<h2 id="parents">👨‍👩‍👧 Maa-Pita Ke Liye</h2>
+<p class="sub">Maa aur pita dono ka role sabse important hai.</p>
+<div class="parents">
+<p style="font-size:19px">❤️ Roz 10 minute bachche ke saath baithiye, uska kaam dekhiye, tareef kijiye. Mobile ka samay tay kijiye — mobile dekhe to seekhe bhi. Sawaal poochhne par protsaahan dijiye.</p>
+<p style="font-size:19px;margin-top:10px">📋 Bachche ki progress upar wale Summary Card se dekh sakte hain. Koi login nahi, bachche ki koi personal jaankari hum collect nahi karte.</p>
+<p style="font-size:19px;margin-top:10px">⭐ Star Bachcha report mein naam/photo sirf aapki permission se aayega. Aap kabhi bhi hatane ko keh sakte hain.</p>
+</div>
+
+<div class="safe">
+<p><b>🛡️ Suraksha:</b> Apna poora naam, photo, school ka naam, ghar ka pata, phone number ya password kabhi kahin mat likho. Chhote bachche bado ke saath baith kar dekhein. AI tools (Claude, ChatGPT, Gemini) bado ki dekh-rekh mein use karo — AI galat jawab bhi de sakta hai.</p>
+</div>
+
+<h2>🆓 Sab Free Tools</h2>
+<p class="sub">Paisa kharch nahi — sab free hai.</p>
+<div class="cards">
+<div class="card"><h3>🤖 AI Se Baat Karo</h3><p>Apni ID se login karke baat karo.</p>
+<a href="https://claude.ai">🟠 Claude</a>
+<a href="https://chatgpt.com">🟢 ChatGPT</a>
+<a href="https://gemini.google.com">🔵 Gemini</a></div>
+<div class="card"><h3>✏️ Khud Try Karo</h3><p>Code likho, run karo, seekho.</p>
+<a href="../code-practice/">Code Practice</a>
+<a href="../ai-chat/">Dost AI Chat</a>
+<a href="../word/">Lakshita Word</a></div>
+<div class="card"><h3>🎬 Videos Aur Blog</h3><p>Roz naye videos aur posts.</p>
+<a href="https://www.youtube.com/@LakshitaCodes">YouTube</a>
+<a href="https://lakshitacodes.blogspot.com/">Blog</a>
+<a href="https://www.instagram.com/lakshitacoachiting/">Instagram</a></div>
+</div>
+
+</main>
+<footer>
+<p><b>Lakshita Codes</b> — AI + Coding seekho aasan Hinglish mein 🌈</p>
+<p><a href="../">Website</a> · <a href="https://lakshitacodes.blogspot.com/">Blog</a> · <a href="https://www.youtube.com/@LakshitaCodes">YouTube</a></p>
+</footer>
+<script>
+var KEY='bachon-platform-progress';
+function save(){
+  var ticks=[];
+  document.querySelectorAll('.tick').forEach(function(t){ticks.push(t.checked)});
+  try{localStorage.setItem(KEY,JSON.stringify({ticks:ticks,name:document.getElementById('childName').value,goal:document.getElementById('nextGoal').value}))}catch(e){}
+}
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!d)return;
+    document.querySelectorAll('.tick').forEach(function(t,i){t.checked=!!d.ticks[i]});
+    document.getElementById('childName').value=d.name||'';
+    document.getElementById('nextGoal').value=d.goal||'';
+  }catch(e){}
+}
+function makeCard(){
+  save();
+  var done=[];
+  document.querySelectorAll('.tick').forEach(function(t){if(t.checked)done.push('✅ '+t.value)});
+  var name=document.getElementById('childName').value.trim()||'Star Bachcha';
+  var goal=document.getElementById('nextGoal').value.trim();
+  document.getElementById('cardName').textContent='Naam: '+name;
+  document.getElementById('cardDone').innerHTML=done.length?done.join('<br>'):'Is hafte ki shuruaat ho gayi hai! 🌱';
+  document.getElementById('cardGoal').textContent=goal?('🎯 Agla lakshya: '+goal):'';
+  document.getElementById('summaryCard').style.display='block';
+  document.getElementById('summaryCard').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.tick').forEach(function(t){t.addEventListener('change',save)});
+document.getElementById('childName').addEventListener('input',save);
+document.getElementById('nextGoal').addEventListener('input',save);
+load();
+</script>
+</body>
+</html>
